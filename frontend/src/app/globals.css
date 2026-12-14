@@ -1,0 +1,106 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-inter: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-jetbrains: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+body {
+  font-family: var(--font-inter);
+}
+
+code,
+pre,
+.font-mono {
+  font-family: var(--font-jetbrains);
+}
+
+/* PrismJS Light Mode Tokens (Restrained Technical Palette) */
+.prism-light .token.comment,
+.prism-light .token.prolog,
+.prism-light .token.doctype,
+.prism-light .token.cdata {
+  color: #6b7280;
+  font-style: italic;
+}
+
+.prism-light .token.punctuation {
+  color: #4b5563;
+}
+
+.prism-light .token.keyword,
+.prism-light .token.operator {
+  color: #1d4ed8;
+  font-weight: 500;
+}
+
+.prism-light .token.function {
+  color: #0369a1;
+}
+
+.prism-light .token.number,
+.prism-light .token.boolean {
+  color: #b45309;
+}
+
+.prism-light .token.string,
+.prism-light .token.char {
+  color: #047857;
+}
+
+/* PrismJS Dark Mode Tokens (Restrained Technical Palette) */
+.dark .prism-dark .token.comment,
+.dark .prism-dark .token.prolog,
+.dark .prism-dark .token.doctype,
+.dark .prism-dark .token.cdata {
+  color: #6b7280;
+  font-style: italic;
+}
+
+.dark .prism-dark .token.punctuation {
+  color: #9ca3af;
+}
+
+.dark .prism-dark .token.keyword {
+  color: #93c5fd;
+  font-weight: 500;
+}
+
+.dark .prism-dark .token.operator {
+  color: #cbd5e1;
+}
+
+.dark .prism-dark .token.function {
+  color: #60a5fa;
+}
+
+.dark .prism-dark .token.number,
+.dark .prism-dark .token.boolean {
+  color: #fbbf24;
+}
+
+.dark .prism-dark .token.string,
+.dark .prism-dark .token.char {
+  color: #34d399;
+}
+
+/* Crisp technical scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(113, 113, 122, 0.35);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(113, 113, 122, 0.55);
+}

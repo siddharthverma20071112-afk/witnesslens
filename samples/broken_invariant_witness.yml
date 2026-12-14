@@ -1,0 +1,36 @@
+- entry_type: "invariant_set"
+  metadata:
+    format_version: "2.0"
+    uuid: "7d3e8100-51a2-4982-b910-001122334455"
+    creation_time: "2026-11-15T10:30:00Z"
+    producer:
+      name: "ExperimentalVerifier"
+      version: "0.9-alpha"
+      configuration: "abstract-interp-interval"
+    task:
+      input_files:
+        - "broken_invariant_demo.c"
+      input_file_hashes:
+        "broken_invariant_demo.c": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+      specification: "CHECK( init(main()), LTL(G ! call(reach_error())) )"
+      data_model: "LP64"
+      language: "C"
+  content:
+    - invariant:
+        type: "loop_invariant"
+        location:
+          file_name: "broken_invariant_demo.c"
+          line: 22
+          column: 5
+          function: "main"
+        value: "i >= 0 && sum >= 0"
+        format: "c_expression"
+    - invariant:
+        type: "location_invariant"
+        location:
+          file_name: "broken_invariant_demo.c"
+          line: 30
+          column: 5
+          function: "main"
+        value: "sum == (n * (n - 1)) / 2 && max_seen == n - 1"
+        format: "c_expression"

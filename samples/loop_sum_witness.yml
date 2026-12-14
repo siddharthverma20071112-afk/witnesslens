@@ -1,0 +1,45 @@
+- entry_type: "invariant_set"
+  metadata:
+    format_version: "2.0"
+    uuid: "4f2c9a12-7e31-4b88-9c44-112233445566"
+    creation_time: "2026-11-15T10:20:00Z"
+    producer:
+      name: "CPAchecker"
+      version: "3.0"
+      configuration: "svcomp25-kInduction"
+    task:
+      input_files:
+        - "loop_sum_correct.c"
+      input_file_hashes:
+        "loop_sum_correct.c": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      specification: "CHECK( init(main()), LTL(G ! call(reach_error())) )"
+      data_model: "LP64"
+      language: "C"
+  content:
+    - invariant:
+        type: "location_invariant"
+        location:
+          file_name: "loop_sum_correct.c"
+          line: 18
+          column: 5
+          function: "main"
+        value: "n >= 0 && n <= 1000"
+        format: "c_expression"
+    - invariant:
+        type: "loop_invariant"
+        location:
+          file_name: "loop_sum_correct.c"
+          line: 21
+          column: 5
+          function: "main"
+        value: "0 <= i && i <= n && 2 * sum == (long long)i * (i + 1)"
+        format: "c_expression"
+    - invariant:
+        type: "location_invariant"
+        location:
+          file_name: "loop_sum_correct.c"
+          line: 26
+          column: 5
+          function: "main"
+        value: "2 * sum == (long long)n * (n + 1)"
+        format: "c_expression"
