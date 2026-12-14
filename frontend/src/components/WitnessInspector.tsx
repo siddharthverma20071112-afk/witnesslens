@@ -262,7 +262,7 @@ export function WitnessInspector({
                     </div>
 
                     {item.value && (
-                      <pre className="mt-2 overflow-x-auto rounded border border-[#d0d7de] bg-[#f6f8fa] px-2.5 py-1.5 font-mono text-xs text-[#1f2328] dark:border-[#30363d] dark:bg-[#161b22] dark:text-[#e6edf3]">
+                      <pre className="mt-2 whitespace-pre-wrap rounded border border-[#d0d7de] bg-[#f6f8fa] px-2.5 py-1.5 font-mono text-xs text-[#1f2328] dark:border-[#30363d] dark:bg-[#161b22] dark:text-[#e6edf3]">
                         <code className="break-words">{item.value}</code>
                       </pre>
                     )}

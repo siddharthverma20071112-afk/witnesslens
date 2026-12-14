@@ -63,7 +63,7 @@ export function RepairModal({
               <div className="mb-1 font-medium text-[#656d76] dark:text-[#8b949e]">
                 Previous invariant
               </div>
-              <pre className="rounded border border-[#d0d7de] bg-[#fff8c5]/60 p-2.5 font-mono text-[#1f2328] dark:border-[#30363d] dark:bg-[#d29922]/15 dark:text-[#e6edf3]">
+              <pre className="whitespace-pre-wrap rounded border border-[#d0d7de] bg-[#fff8c5]/60 p-2.5 font-mono text-[#1f2328] dark:border-[#30363d] dark:bg-[#d29922]/15 dark:text-[#e6edf3]">
                 <code className="break-words">{previousInvariant}</code>
               </pre>
             </div>
@@ -73,7 +73,7 @@ export function RepairModal({
             <div className="mb-1 font-medium text-[#1f2328] dark:text-[#e6edf3]">
               Suggested expression ({result.format})
             </div>
-            <pre className="rounded border border-[#1a7f37]/35 bg-[#dafbe1]/60 p-3 font-mono text-[13px] font-semibold text-[#1f2328] dark:border-[#3fb950]/40 dark:bg-[#2ea043]/15 dark:text-[#e6edf3]">
+            <pre className="whitespace-pre-wrap rounded border border-[#1a7f37]/35 bg-[#dafbe1]/60 p-3 font-mono text-[13px] font-semibold text-[#1f2328] dark:border-[#3fb950]/40 dark:bg-[#2ea043]/15 dark:text-[#e6edf3]">
               <code className="break-words">{result.c_expression}</code>
             </pre>
           </div>
