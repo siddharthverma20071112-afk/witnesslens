@@ -24,35 +24,31 @@ SAMPLES_DIR = Path(os.getenv("SAMPLES_DIR", str(DEFAULT_SAMPLES_DIR)))
 SAMPLES_CATALOG: list[SampleSummary] = [
     SampleSummary(
         id="loop_sum_correct",
-        title="Triangular Sum (Correctness Witness)",
-        description="Valid SV-COMP 2.0 invariant_set proving 2*sum == n*(n+1) via an inductive loop invariant.",
+        title="loop_sum_correct.c (invariant_set)",
+        description="Correctness witness proving 2*sum == n*(n+1).",
         category="correctness",
         c_filename="loop_sum_correct.c",
         witness_filename="loop_sum_witness.yml",
     ),
     SampleSummary(
         id="buffer_overflow_violation",
-        title="Buffer Overflow (Violation Witness)",
-        description="SV-COMP 2.0 violation_sequence with assumption, function_enter, branching, and target waypoints.",
+        title="buffer_overflow_violation.c (violation_sequence)",
+        description="Violation witness with assumption, branching, and target waypoints.",
         category="violation",
         c_filename="buffer_overflow_violation.c",
         witness_filename="buffer_overflow_witness.yml",
     ),
     SampleSummary(
         id="broken_invariant_demo",
-        title="Weak Loop Invariant (LLM Repair Demo)",
-        description="Correctness witness with an overly weak invariant (`i >= 0 && sum >= 0`) ready for LLM repair.",
+        title="broken_invariant_demo.c (weak invariant)",
+        description="Correctness witness with weak loop invariant i >= 0 && sum >= 0.",
         category="repair_demo",
         c_filename="broken_invariant_demo.c",
         witness_filename="broken_invariant_witness.yml",
     ),
 ]
 
-app = FastAPI(
-    title="WitnessLens API",
-    description="SV-COMP Witness 2.0 YAML Validator, Explorer & LLM Loop-Invariant Synthesizer",
-    version="1.0.0",
-)
+app = FastAPI(title="WitnessLens API", version="1.0.0")
 
 allowed_origins = os.getenv("CORS_ORIGINS", "*").split(",")
 app.add_middleware(
@@ -83,21 +79,12 @@ def get_sample(sample_id: str) -> SampleDetail:
     c_path = SAMPLES_DIR / meta.c_filename
     w_path = SAMPLES_DIR / meta.witness_filename
     if not c_path.exists() or not w_path.exists():
-        raise HTTPException(
-            status_code=500,
-            detail=f"Sample files missing on disk under {SAMPLES_DIR}.",
-        )
+        raise HTTPException(status_code=500, detail=f"Sample files missing under {SAMPLES_DIR}.")
 
     c_code = c_path.read_text(encoding="utf-8")
     witness_yaml = w_path.read_text(encoding="utf-8")
     analysis = lint_witness_yaml(witness_yaml, c_code=c_code, file_name=meta.c_filename)
-
-    return SampleDetail(
-        **meta.model_dump(),
-        c_code=c_code,
-        witness_yaml=witness_yaml,
-        analysis=analysis,
-    )
+    return SampleDetail(**meta.model_dump(), c_code=c_code, witness_yaml=witness_yaml, analysis=analysis)
 
 
 @app.post("/api/validate", response_model=ParseAndLintResponse)
@@ -111,7 +98,7 @@ async def repair_invariant_endpoint(req: RepairInvariantRequest) -> RepairInvari
     if req.target_line < 1 or req.target_line > max(1, len(c_lines)):
         raise HTTPException(
             status_code=400,
-            detail=f"target_line {req.target_line} is out of bounds for C source ({len(c_lines)} lines).",
+            detail=f"target_line {req.target_line} out of bounds ({len(c_lines)} lines).",
         )
     return await repair_or_suggest_invariant(
         c_code=req.c_code,
@@ -130,7 +117,7 @@ def export_witness(req: ValidateRequest) -> Response:
         raise HTTPException(
             status_code=422,
             detail={
-                "message": "Witness YAML has schema errors and cannot be exported as validated.",
+                "message": "Witness YAML has schema errors.",
                 "errors": [i.model_dump() for i in lint.issues if i.severity == "error"],
             },
         )

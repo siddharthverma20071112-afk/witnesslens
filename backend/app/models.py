@@ -25,7 +25,7 @@ class WitnessItem(BaseModel):
     entry_index: int = 0
     entry_type: str
     kind: Literal["invariant", "waypoint"]
-    item_type: str  # e.g. loop_invariant, location_invariant, branching, assumption, target, ...
+    item_type: str
     action: str | None = None
     location: WitnessLocation
     value: str | None = None
@@ -55,7 +55,7 @@ class ParsedEntry(BaseModel):
 
 class LoopInfo(BaseModel):
     line: int
-    kind: str  # while | for | do
+    kind: str
     snippet: str
     function_name: str | None = None
     has_invariant: bool = False

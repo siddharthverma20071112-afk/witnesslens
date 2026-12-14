@@ -1,1 +1,0 @@
-"""WitnessLens backend package."""

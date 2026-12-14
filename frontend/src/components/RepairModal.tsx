@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Check, CheckCircle2, Copy, Wrench, X } from "lucide-react";
+import { Check, Copy, X } from "lucide-react";
 import type { RepairInvariantResponse } from "@/types/witness";
 
 interface RepairModalProps {
@@ -11,9 +11,6 @@ interface RepairModalProps {
   onClose: () => void;
   onApplyWitness: (updatedYaml: string) => void;
 }
-
-const focusRing =
-  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-1 dark:focus-visible:ring-offset-[#16181D]";
 
 export function RepairModal({
   result,
@@ -37,114 +34,86 @@ export function RepairModal({
       role="dialog"
       aria-modal="true"
       aria-label="Loop-Invariant Synthesis"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
     >
-      <div className="flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-lg border border-[#E5E7EB] bg-white shadow-xl dark:border-[#262930] dark:bg-[#16181D]">
-        {/* Header */}
-        <div className="flex items-center justify-between border-b border-[#E5E7EB] bg-[#F4F4F5] px-5 py-3 dark:border-[#262930] dark:bg-[#111318]">
-          <div className="flex items-center gap-3">
-            <div className="flex h-8 w-8 items-center justify-center rounded-md border border-[#E5E7EB] bg-white text-[#111827] dark:border-[#2E323B] dark:bg-[#1E2128] dark:text-[#F3F4F6]">
-              <Wrench className="h-4 w-4" strokeWidth={1.75} />
-            </div>
-            <div>
-              <h2 className="text-sm font-semibold tracking-[-0.01em] text-[#111827] dark:text-[#F3F4F6]">
-                Loop-Invariant Synthesis{" "}
-                {targetLine ? (
-                  <span className="font-mono tabular-nums text-[#6B7280] dark:text-[#9CA3AF]">
-                    (Line {targetLine})
-                  </span>
-                ) : (
-                  ""
-                )}
-              </h2>
-              <p className="text-[11px] text-[#6B7280] dark:text-[#9CA3AF]">
-                Provider: <code className="font-mono">{result.provider_used}</code> &middot;{" "}
-                {result.lint_result.valid ? (
-                  <span className="font-medium text-emerald-700 dark:text-emerald-400">
-                    Schema Validated (2.0)
-                  </span>
-                ) : (
-                  <span className="font-medium text-red-600 dark:text-red-400">
-                    Needs Review
-                  </span>
-                )}
-              </p>
-            </div>
+      <div className="flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded border border-[#d0d7de] bg-white shadow-lg dark:border-[#30363d] dark:bg-[#0d1117]">
+        <div className="flex items-center justify-between border-b border-[#d0d7de] bg-[#f6f8fa] px-4 py-3 dark:border-[#30363d] dark:bg-[#161b22]">
+          <div>
+            <h2 className="text-sm font-semibold text-[#1f2328] dark:text-[#e6edf3]">
+              Candidate Loop Invariant {targetLine ? `(Line ${targetLine})` : ""}
+            </h2>
+            <p className="text-[11px] text-[#656d76] dark:text-[#8b949e]">
+              Source: <code className="font-mono">{result.provider_used}</code> &middot;{" "}
+              {result.lint_result.valid ? "Valid Witness 2.0" : "Needs review"}
+            </p>
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close modal"
-            className={`rounded-md p-1.5 text-[#6B7280] transition-colors hover:bg-black/5 hover:text-[#111827] dark:text-[#9CA3AF] dark:hover:bg-white/10 dark:hover:text-[#F3F4F6] ${focusRing}`}
+            className="rounded p-1 text-[#656d76] hover:bg-black/5 dark:text-[#8b949e] dark:hover:bg-white/10"
           >
             <X className="h-4 w-4" strokeWidth={1.75} />
           </button>
         </div>
 
-        {/* Body */}
-        <div className="space-y-4 overflow-auto p-5">
+        <div className="space-y-4 overflow-auto p-4 text-xs">
           {previousInvariant && (
-            <div className="rounded-md border border-amber-500/30 bg-amber-500/10 p-3">
-              <div className="text-[11px] font-semibold uppercase tracking-wider text-amber-800 dark:text-amber-300">
-                Previous Invariant (Weak / Failing)
+            <div>
+              <div className="mb-1 font-medium text-[#656d76] dark:text-[#8b949e]">
+                Previous invariant
               </div>
-              <code className="mt-1 block break-words font-mono text-xs text-[#111827] dark:text-[#F3F4F6]">
-                {previousInvariant}
-              </code>
+              <pre className="rounded border border-[#d0d7de] bg-[#fff8c5]/60 p-2.5 font-mono text-[#1f2328] dark:border-[#30363d] dark:bg-[#d29922]/15 dark:text-[#e6edf3]">
+                <code className="break-words">{previousInvariant}</code>
+              </pre>
             </div>
           )}
 
-          <div className="rounded-md border border-emerald-600/30 bg-emerald-600/10 p-3.5">
-            <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-emerald-800 dark:text-emerald-300">
-              <CheckCircle2 className="h-3.5 w-3.5" strokeWidth={1.75} />
-              <span>Candidate Invariant ({result.format})</span>
+          <div>
+            <div className="mb-1 font-medium text-[#1f2328] dark:text-[#e6edf3]">
+              Suggested expression ({result.format})
             </div>
-            <code className="mt-1.5 block break-words font-mono text-[13px] font-semibold text-[#111827] dark:text-[#F3F4F6]">
-              {result.c_expression}
-            </code>
+            <pre className="rounded border border-[#1a7f37]/35 bg-[#dafbe1]/60 p-3 font-mono text-[13px] font-semibold text-[#1f2328] dark:border-[#3fb950]/40 dark:bg-[#2ea043]/15 dark:text-[#e6edf3]">
+              <code className="break-words">{result.c_expression}</code>
+            </pre>
           </div>
 
           <div>
-            <h3 className="text-xs font-semibold text-[#374151] dark:text-[#D1D5DB]">
-              Inductive Justification
-            </h3>
-            <p className="mt-1.5 max-w-prose rounded-md border border-[#E5E7EB] bg-[#FAFAFA] p-3 text-xs leading-relaxed text-[#4B5563] dark:border-[#262930] dark:bg-[#0F1115] dark:text-[#D1D5DB]">
+            <div className="mb-1 font-medium text-[#1f2328] dark:text-[#e6edf3]">
+              Justification
+            </div>
+            <p className="max-w-prose rounded border border-[#d0d7de] bg-[#f6f8fa] p-3 leading-relaxed text-[#1f2328] dark:border-[#30363d] dark:bg-[#161b22] dark:text-[#e6edf3]">
               {result.explanation}
             </p>
           </div>
 
           <div>
-            <div className="mb-1.5 flex items-center justify-between">
-              <h3 className="text-xs font-semibold text-[#374151] dark:text-[#D1D5DB]">
-                SV-COMP Witness 2.0 YAML Snippet
-              </h3>
+            <div className="mb-1 flex items-center justify-between">
+              <span className="font-medium text-[#1f2328] dark:text-[#e6edf3]">
+                Witness 2.0 YAML snippet
+              </span>
               <button
                 type="button"
                 onClick={handleCopy}
-                className={`inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[11px] font-medium text-[#4B5563] transition-colors hover:bg-[#F4F4F5] dark:text-[#9CA3AF] dark:hover:bg-[#1E2128] ${focusRing}`}
+                className="inline-flex items-center gap-1 rounded px-2 py-0.5 text-[11px] font-medium text-[#0969da] hover:underline dark:text-[#58a6ff]"
               >
-                {copiedSnippet ? (
-                  <Check className="h-3 w-3 text-emerald-600 dark:text-emerald-400" strokeWidth={1.75} />
-                ) : (
-                  <Copy className="h-3 w-3" strokeWidth={1.75} />
-                )}
-                {copiedSnippet ? "Copied" : "Copy Snippet"}
+                {copiedSnippet ? <Check className="h-3 w-3" strokeWidth={1.75} /> : <Copy className="h-3 w-3" strokeWidth={1.75} />}
+                {copiedSnippet ? "Copied" : "Copy"}
               </button>
             </div>
-            <pre className="overflow-auto rounded-md border border-[#E5E7EB] bg-[#FAFAFA] p-3 font-mono text-xs text-[#111827] dark:border-[#262930] dark:bg-[#0F1115] dark:text-[#E5E7EB]">
+            <pre className="overflow-auto rounded border border-[#d0d7de] bg-[#f6f8fa] p-3 font-mono text-xs text-[#1f2328] dark:border-[#30363d] dark:bg-[#161b22] dark:text-[#e6edf3]">
               {result.yaml_snippet}
             </pre>
           </div>
         </div>
 
-        {/* Footer */}
-        <div className="flex items-center justify-end gap-2 border-t border-[#E5E7EB] bg-[#F4F4F5] px-5 py-3 dark:border-[#262930] dark:bg-[#111318]">
+        <div className="flex items-center justify-end gap-2 border-t border-[#d0d7de] bg-[#f6f8fa] px-4 py-3 dark:border-[#30363d] dark:bg-[#161b22]">
           <button
             type="button"
             onClick={onClose}
-            className={`rounded-md border border-[#E5E7EB] bg-white px-3.5 py-1.5 text-xs font-medium text-[#374151] transition-colors hover:border-[#D1D5DB] hover:bg-[#F9FAFB] dark:border-[#262930] dark:bg-[#16181D] dark:text-[#D1D5DB] dark:hover:border-[#363B45] dark:hover:bg-[#1D2027] ${focusRing}`}
+            className="rounded border border-[#d0d7de] bg-white px-3 py-1.5 text-xs font-medium text-[#1f2328] hover:bg-[#f6f8fa] dark:border-[#30363d] dark:bg-[#21262d] dark:text-[#e6edf3]"
           >
-            Dismiss
+            Cancel
           </button>
           <button
             type="button"
@@ -152,9 +121,8 @@ export function RepairModal({
               onApplyWitness(result.updated_witness_yaml);
               onClose();
             }}
-            className={`inline-flex items-center gap-1.5 rounded-md bg-blue-600 px-4 py-1.5 text-xs font-medium text-white transition-colors hover:bg-blue-700 dark:hover:bg-blue-500 ${focusRing}`}
+            className="rounded bg-[#0969da] px-3.5 py-1.5 text-xs font-medium text-white hover:bg-[#0550ae] dark:bg-[#1f6feb] dark:hover:bg-[#388bfd]"
           >
-            <Check className="h-3.5 w-3.5" strokeWidth={1.75} />
             Apply to Witness YAML
           </button>
         </div>

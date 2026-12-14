@@ -15,7 +15,7 @@ import type {
 } from "@/types/witness";
 
 export default function HomePage() {
-  const [darkMode, setDarkMode] = useState(true);
+  const [darkMode, setDarkMode] = useState(false);
   const [samples, setSamples] = useState<SampleSummary[]>([]);
   const [selectedSampleId, setSelectedSampleId] = useState("loop_sum_correct");
   const [customLabel, setCustomLabel] = useState<string | null>(null);
@@ -87,7 +87,6 @@ export default function HomePage() {
           setSamples(list);
         }
       } catch {
-        // Error handled by loadSample
       }
       await loadSample("loop_sum_correct");
     }
@@ -236,20 +235,20 @@ export default function HomePage() {
       />
 
       {errorBanner && (
-        <div className="mx-auto mt-4 w-full max-w-[1800px] px-4 sm:px-6">
-          <div className="rounded-md border border-red-500/35 bg-red-500/10 px-4 py-2 text-xs font-medium text-red-800 dark:text-red-200">
+        <div className="mx-auto mt-3 w-full max-w-[1600px] px-4">
+          <div className="rounded border border-[#cf222e]/40 bg-[#ffebe9] px-3 py-2 text-xs text-[#a40e26] dark:border-[#f85149]/40 dark:bg-[#f85149]/15 dark:text-[#ff7b72]">
             {errorBanner}
           </div>
         </div>
       )}
 
-      <main className="mx-auto flex w-full max-w-[1800px] flex-1 flex-col gap-4 p-4 sm:p-6">
+      <main className="mx-auto flex w-full max-w-[1600px] flex-1 flex-col gap-3 p-4">
         {isLoadingSample ? (
-          <div className="flex flex-1 items-center justify-center rounded-lg border border-[#E5E7EB] bg-white p-12 text-xs font-medium text-[#6B7280] dark:border-[#262930] dark:bg-[#16181D] dark:text-[#9CA3AF]">
-            Loading benchmark &amp; witness...
+          <div className="flex flex-1 items-center justify-center rounded border border-[#d0d7de] bg-white p-12 text-xs text-[#656d76] dark:border-[#30363d] dark:bg-[#0d1117] dark:text-[#8b949e]">
+            Loading benchmark...
           </div>
         ) : (
-          <div className="grid h-[calc(100vh-114px)] min-h-[560px] grid-cols-1 gap-4 lg:grid-cols-2">
+          <div className="grid h-[calc(100vh-92px)] min-h-[540px] grid-cols-1 gap-3 lg:grid-cols-2">
             <CSourceExplorer
               cCode={cCode}
               fileName={fileName}

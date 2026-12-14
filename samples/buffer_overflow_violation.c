@@ -1,4 +1,4 @@
-// SV-COMP style violation benchmark: off-by-one buffer access
+#include <stdlib.h>
 extern void abort(void);
 extern int __VERIFIER_nondet_int(void);
 void reach_error() { abort(); }

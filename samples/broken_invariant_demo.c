@@ -1,4 +1,4 @@
-// SV-COMP style benchmark: weak/broken loop invariant demo
+#include <stdlib.h>
 extern void abort(void);
 extern int __VERIFIER_nondet_int(void);
 void reach_error() { abort(); }

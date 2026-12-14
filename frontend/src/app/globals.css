@@ -3,8 +3,8 @@
 @tailwind utilities;
 
 :root {
-  --font-inter: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-jetbrains: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-inter: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-jetbrains: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
 body {
@@ -17,90 +17,64 @@ pre,
   font-family: var(--font-jetbrains);
 }
 
-/* PrismJS Light Mode Tokens (Restrained Technical Palette) */
 .prism-light .token.comment,
 .prism-light .token.prolog,
 .prism-light .token.doctype,
 .prism-light .token.cdata {
-  color: #6b7280;
+  color: #6e7781;
   font-style: italic;
 }
 
 .prism-light .token.punctuation {
-  color: #4b5563;
+  color: #24292f;
 }
 
 .prism-light .token.keyword,
 .prism-light .token.operator {
-  color: #1d4ed8;
-  font-weight: 500;
+  color: #cf222e;
 }
 
 .prism-light .token.function {
-  color: #0369a1;
+  color: #8250df;
 }
 
 .prism-light .token.number,
 .prism-light .token.boolean {
-  color: #b45309;
+  color: #0550ae;
 }
 
 .prism-light .token.string,
 .prism-light .token.char {
-  color: #047857;
+  color: #0a3069;
 }
 
-/* PrismJS Dark Mode Tokens (Restrained Technical Palette) */
 .dark .prism-dark .token.comment,
 .dark .prism-dark .token.prolog,
 .dark .prism-dark .token.doctype,
 .dark .prism-dark .token.cdata {
-  color: #6b7280;
+  color: #8b949e;
   font-style: italic;
 }
 
 .dark .prism-dark .token.punctuation {
-  color: #9ca3af;
+  color: #c9d1d9;
 }
 
-.dark .prism-dark .token.keyword {
-  color: #93c5fd;
-  font-weight: 500;
-}
-
+.dark .prism-dark .token.keyword,
 .dark .prism-dark .token.operator {
-  color: #cbd5e1;
+  color: #ff7b72;
 }
 
 .dark .prism-dark .token.function {
-  color: #60a5fa;
+  color: #d2a8ff;
 }
 
 .dark .prism-dark .token.number,
 .dark .prism-dark .token.boolean {
-  color: #fbbf24;
+  color: #79c0ff;
 }
 
 .dark .prism-dark .token.string,
 .dark .prism-dark .token.char {
-  color: #34d399;
-}
-
-/* Crisp technical scrollbars */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-::-webkit-scrollbar-thumb {
-  background: rgba(113, 113, 122, 0.35);
-  border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(113, 113, 122, 0.55);
+  color: #a5d6ff;
 }

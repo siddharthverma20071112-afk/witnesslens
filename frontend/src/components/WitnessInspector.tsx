@@ -5,21 +5,7 @@ import CodeMirror, { type ReactCodeMirrorRef } from "@uiw/react-codemirror";
 import { yaml } from "@codemirror/lang-yaml";
 import { oneDark } from "@codemirror/theme-one-dark";
 import { EditorView } from "@codemirror/view";
-import {
-  AlertCircle,
-  AlertTriangle,
-  Check,
-  CheckCircle2,
-  ChevronDown,
-  ChevronUp,
-  Code2,
-  Copy,
-  GitBranch,
-  Info,
-  ListOrdered,
-  Target,
-  Wrench,
-} from "lucide-react";
+import { AlertCircle, AlertTriangle, Check, CheckCircle2, Copy } from "lucide-react";
 import type { LintIssue, ParseAndLintResponse, WitnessItem } from "@/types/witness";
 
 interface WitnessInspectorProps {
@@ -35,9 +21,6 @@ interface WitnessInspectorProps {
   darkMode: boolean;
   isValidating: boolean;
 }
-
-const focusRing =
-  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-1 dark:focus-visible:ring-offset-[#16181D]";
 
 export function WitnessInspector({
   witnessYaml,
@@ -78,8 +61,7 @@ export function WitnessInspector({
   useEffect(() => {
     if (activeTab === "yaml" && highlightedYamlLine && editorRef.current?.view) {
       const view = editorRef.current.view;
-      const docLines = view.state.doc.lines;
-      const targetLine = Math.max(1, Math.min(highlightedYamlLine, docLines));
+      const targetLine = Math.max(1, Math.min(highlightedYamlLine, view.state.doc.lines));
       const lineObj = view.state.doc.line(targetLine);
       view.dispatch({
         selection: { anchor: lineObj.from, head: lineObj.to },
@@ -117,100 +99,68 @@ export function WitnessInspector({
   const yamlExtensions = useMemo(() => [yaml()], []);
 
   return (
-    <section className="flex h-full flex-col overflow-hidden rounded-lg border border-[#E5E7EB] bg-white dark:border-[#262930] dark:bg-[#16181D]">
-      {/* Top Tabs & Metadata Header */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E7EB] bg-[#F4F4F5] px-4 py-2 dark:border-[#262930] dark:bg-[#111318]">
-        <div className="flex items-center gap-1 rounded-md border border-[#E5E7EB] bg-white p-0.5 dark:border-[#262930] dark:bg-[#16181D]">
+    <section className="flex h-full flex-col overflow-hidden rounded border border-[#d0d7de] bg-white dark:border-[#30363d] dark:bg-[#0d1117]">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#d0d7de] bg-[#f6f8fa] px-3 dark:border-[#30363d] dark:bg-[#161b22]">
+        <div className="flex items-center gap-4">
           <button
             type="button"
             onClick={() => setActiveTab("timeline")}
-            className={`inline-flex items-center gap-1.5 rounded px-2.5 py-1 text-xs font-medium transition-colors ${focusRing} ${
+            className={`border-b-2 py-2 text-xs font-medium focus-visible:outline-none ${
               activeTab === "timeline"
-                ? "bg-blue-600 text-white"
-                : "text-[#4B5563] hover:text-[#111827] dark:text-[#9CA3AF] dark:hover:text-[#F3F4F6]"
+                ? "border-[#0969da] text-[#1f2328] dark:border-[#58a6ff] dark:text-[#e6edf3]"
+                : "border-transparent text-[#656d76] hover:text-[#1f2328] dark:text-[#8b949e] dark:hover:text-[#e6edf3]"
             }`}
           >
-            <ListOrdered className="h-3.5 w-3.5" strokeWidth={1.75} />
-            <span className="tabular-nums">Visual Timeline ({allItems.length})</span>
+            Timeline <span className="tabular-nums">({allItems.length})</span>
           </button>
           <button
             type="button"
             onClick={() => setActiveTab("yaml")}
-            className={`inline-flex items-center gap-1.5 rounded px-2.5 py-1 text-xs font-medium transition-colors ${focusRing} ${
+            className={`border-b-2 py-2 text-xs font-medium focus-visible:outline-none ${
               activeTab === "yaml"
-                ? "bg-blue-600 text-white"
-                : "text-[#4B5563] hover:text-[#111827] dark:text-[#9CA3AF] dark:hover:text-[#F3F4F6]"
+                ? "border-[#0969da] text-[#1f2328] dark:border-[#58a6ff] dark:text-[#e6edf3]"
+                : "border-transparent text-[#656d76] hover:text-[#1f2328] dark:text-[#8b949e] dark:hover:text-[#e6edf3]"
             }`}
           >
-            <Code2 className="h-3.5 w-3.5" strokeWidth={1.75} />
-            Raw YAML Editor
+            Raw YAML
           </button>
         </div>
 
-        {/* Metadata Summary */}
         {primaryEntry && (
-          <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
-            <span
-              className={`rounded-md border px-2 py-0.5 font-mono font-medium ${
-                primaryEntry.entry_type === "violation_sequence"
-                  ? "border-amber-500/35 bg-amber-500/10 text-amber-800 dark:text-amber-300"
-                  : "border-emerald-600/30 bg-emerald-600/10 text-emerald-800 dark:text-emerald-300"
-              }`}
-            >
-              {primaryEntry.entry_type}
-            </span>
+          <div className="flex flex-wrap items-center gap-2 py-1.5 font-mono text-[11px] text-[#656d76] dark:text-[#8b949e]">
+            <span>{primaryEntry.entry_type}</span>
             {primaryEntry.metadata.producer?.name && (
-              <span className="rounded-md border border-[#E5E7EB] bg-white px-2 py-0.5 font-medium text-[#374151] dark:border-[#262930] dark:bg-[#16181D] dark:text-[#D1D5DB]">
-                {primaryEntry.metadata.producer.name}{" "}
-                {primaryEntry.metadata.producer.version || ""}
+              <span>
+                &middot; {primaryEntry.metadata.producer.name} {primaryEntry.metadata.producer.version || ""}
               </span>
             )}
-            <span className="rounded-md border border-[#E5E7EB] bg-white px-2 py-0.5 font-mono tabular-nums text-[#6B7280] dark:border-[#262930] dark:bg-[#16181D] dark:text-[#9CA3AF]">
-              v{primaryEntry.metadata.format_version || "?"}
+            <span className="tabular-nums">
+              &middot; v{primaryEntry.metadata.format_version || "?"}
             </span>
           </div>
         )}
       </div>
 
-      {/* Schema Linter Status Banner */}
       {analysis && (
-        <div
-          className={`border-b px-4 py-2 text-xs ${
-            !analysis.valid
-              ? "border-red-500/25 bg-red-500/8 text-red-900 dark:text-red-200"
-              : analysis.warning_count > 0 || analysis.info_count > 0
-                ? "border-amber-500/25 bg-amber-500/8 text-amber-900 dark:text-amber-200"
-                : "border-[#E5E7EB] bg-[#FAFAFA] text-[#111827] dark:border-[#262930] dark:bg-[#13151A] dark:text-[#F3F4F6]"
-          }`}
-        >
+        <div className="border-b border-[#d0d7de] bg-[#f6f8fa]/60 px-3 py-2 text-xs dark:border-[#30363d] dark:bg-[#161b22]/60">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2 font-medium">
               {!analysis.valid ? (
-                <AlertCircle
-                  className="h-3.5 w-3.5 shrink-0 text-red-600 dark:text-red-400"
-                  strokeWidth={1.75}
-                />
+                <AlertCircle className="h-3.5 w-3.5 text-[#cf222e] dark:text-[#f85149]" strokeWidth={1.75} />
               ) : analysis.warning_count > 0 || analysis.info_count > 0 ? (
-                <AlertTriangle
-                  className="h-3.5 w-3.5 shrink-0 text-amber-600 dark:text-amber-400"
-                  strokeWidth={1.75}
-                />
+                <AlertTriangle className="h-3.5 w-3.5 text-[#9a6700] dark:text-[#d29922]" strokeWidth={1.75} />
               ) : (
-                <CheckCircle2
-                  className="h-3.5 w-3.5 shrink-0 text-emerald-600 dark:text-emerald-400"
-                  strokeWidth={1.75}
-                />
+                <CheckCircle2 className="h-3.5 w-3.5 text-[#1a7f37] dark:text-[#3fb950]" strokeWidth={1.75} />
               )}
               <span>
                 {isValidating
-                  ? "Validating schema..."
+                  ? "Validating..."
                   : analysis.valid
                     ? "SV-COMP 2.0 Schema Valid"
                     : "Schema Validation Failed"}
               </span>
-              <span className="font-mono text-[11px] tabular-nums text-[#6B7280] dark:text-[#9CA3AF]">
-                ({analysis.error_count} errors, {analysis.warning_count} warnings,{" "}
-                {analysis.info_count} hints)
+              <span className="font-mono text-[11px] tabular-nums text-[#656d76] dark:text-[#8b949e]">
+                {analysis.error_count} errors, {analysis.warning_count} warnings, {analysis.info_count} hints
               </span>
             </div>
 
@@ -218,87 +168,50 @@ export function WitnessInspector({
               <button
                 type="button"
                 onClick={() => setShowDiagnostics((v) => !v)}
-                className={`inline-flex items-center gap-1 rounded px-2 py-0.5 text-[11px] font-medium hover:bg-black/5 dark:hover:bg-white/10 ${focusRing}`}
+                className="text-[11px] font-medium text-[#0969da] hover:underline dark:text-[#58a6ff]"
               >
-                {showDiagnostics ? "Hide" : "Show"} Details
-                {showDiagnostics ? (
-                  <ChevronUp className="h-3.5 w-3.5" strokeWidth={1.75} />
-                ) : (
-                  <ChevronDown className="h-3.5 w-3.5" strokeWidth={1.75} />
-                )}
+                {showDiagnostics ? "Hide details" : "Show details"}
               </button>
             )}
           </div>
 
           {showDiagnostics && analysis.issues.length > 0 && (
-            <div className="mt-2 max-h-32 space-y-1 overflow-auto pr-1">
+            <ul className="mt-2 max-h-28 space-y-1 overflow-auto border-t border-[#d0d7de] pt-2 dark:border-[#30363d]">
               {analysis.issues.map((issue, idx) => (
-                <button
-                  key={`${issue.code}-${idx}`}
-                  type="button"
-                  onClick={() => handleIssueClick(issue)}
-                  className={`flex w-full items-start gap-2 rounded-md border border-[#E5E7EB] bg-white px-2.5 py-1.5 text-left text-[11px] transition-colors hover:border-[#D1D5DB] dark:border-[#262930] dark:bg-[#16181D] dark:hover:border-[#363B45] ${focusRing}`}
-                >
-                  {issue.severity === "error" ? (
-                    <AlertCircle
-                      className="mt-0.5 h-3.5 w-3.5 shrink-0 text-red-600 dark:text-red-400"
-                      strokeWidth={1.75}
-                    />
-                  ) : issue.severity === "warning" ? (
-                    <AlertTriangle
-                      className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-600 dark:text-amber-400"
-                      strokeWidth={1.75}
-                    />
-                  ) : (
-                    <Info
-                      className="mt-0.5 h-3.5 w-3.5 shrink-0 text-blue-600 dark:text-blue-400"
-                      strokeWidth={1.75}
-                    />
-                  )}
-                  <div className="min-w-0 flex-1">
-                    <div className="flex flex-wrap items-center gap-1.5 font-mono font-semibold text-[#111827] dark:text-[#F3F4F6]">
-                      <span>{issue.code}</span>
-                      {issue.yaml_line && (
-                        <span className="rounded border border-[#E5E7EB] bg-[#F4F4F5] px-1 text-[10px] tabular-nums dark:border-[#262930] dark:bg-[#111318]">
-                          yaml:{issue.yaml_line}
-                        </span>
-                      )}
-                      {issue.c_line && (
-                        <span className="rounded border border-[#E5E7EB] bg-[#F4F4F5] px-1 text-[10px] tabular-nums dark:border-[#262930] dark:bg-[#111318]">
-                          c:{issue.c_line}
-                        </span>
-                      )}
-                    </div>
-                    <p className="max-w-prose text-[#4B5563] dark:text-[#9CA3AF]">
-                      {issue.message}
-                    </p>
-                  </div>
-                </button>
+                <li key={`${issue.code}-${idx}`}>
+                  <button
+                    type="button"
+                    onClick={() => handleIssueClick(issue)}
+                    className="flex w-full items-baseline gap-2 text-left text-[11px] hover:underline"
+                  >
+                    <span className="font-mono font-semibold uppercase text-[#1f2328] dark:text-[#e6edf3]">
+                      [{issue.severity}]
+                    </span>
+                    <span className="font-mono text-[#656d76] dark:text-[#8b949e]">
+                      {issue.code}
+                      {issue.yaml_line ? ` (yaml:${issue.yaml_line}` : ""}
+                      {issue.c_line ? `${issue.yaml_line ? ", " : " ("}c:${issue.c_line}` : ""}
+                      {issue.yaml_line || issue.c_line ? ")" : ""}
+                    </span>
+                    <span className="text-[#1f2328] dark:text-[#e6edf3]">{issue.message}</span>
+                  </button>
+                </li>
               ))}
-            </div>
+            </ul>
           )}
         </div>
       )}
 
-      {/* Tab Body */}
       {activeTab === "timeline" ? (
         <div className="flex-1 overflow-auto">
           {allItems.length === 0 ? (
-            <div className="m-4 flex h-44 flex-col items-center justify-center rounded-md border border-dashed border-[#D1D5DB] p-6 text-center text-xs text-[#6B7280] dark:border-[#262930] dark:text-[#9CA3AF]">
-              <p className="font-medium text-[#111827] dark:text-[#F3F4F6]">
-                No invariants or waypoints parsed
-              </p>
-              <p className="mt-1 max-w-prose">
-                Edit the Witness 2.0 document in Raw YAML Editor or select a loop header in the C source pane to synthesize a candidate invariant.
-              </p>
+            <div className="p-6 text-center text-xs text-[#656d76] dark:text-[#8b949e]">
+              No invariants or waypoints parsed. Edit YAML or click a loop line in the source pane.
             </div>
           ) : (
-            <div className="divide-y divide-[#E5E7EB] dark:divide-[#262930]">
+            <div className="divide-y divide-[#d0d7de] dark:divide-[#30363d]">
               {allItems.map((item, idx) => {
                 const isSelected = item.id === selectedItemId;
-                const isInv = item.kind === "invariant";
-                const isTarget = item.item_type === "target";
-
                 return (
                   <div
                     key={item.id}
@@ -314,132 +227,84 @@ export function WitnessInspector({
                         onSelectItem(item);
                       }
                     }}
-                    className={`cursor-pointer border-l-2 p-4 text-left transition-colors ${focusRing} ${
+                    className={`cursor-pointer border-l-2 px-4 py-3 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0969da] ${
                       isSelected
-                        ? "border-l-blue-600 bg-blue-600/[0.06] dark:border-l-blue-500 dark:bg-blue-500/[0.08]"
-                        : item.is_weak
-                          ? "border-l-amber-500 bg-amber-500/[0.04] hover:bg-amber-500/[0.08]"
-                          : isTarget
-                            ? "border-l-red-600 bg-red-600/[0.04] hover:bg-red-600/[0.08]"
-                            : "border-l-transparent hover:bg-[#FAFAFA] dark:hover:bg-[#1B1E24]"
+                        ? "border-l-[#0969da] bg-[#ddf4ff]/50 dark:border-l-[#58a6ff] dark:bg-[#388bfd]/10"
+                        : "border-l-transparent hover:bg-[#f6f8fa] dark:hover:bg-[#161b22]"
                     }`}
                   >
-                    {/* Step Row Header */}
-                    <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                       <div className="flex items-center gap-2">
-                        <span className="font-mono text-xs font-semibold tabular-nums text-[#6B7280] dark:text-[#9CA3AF]">
-                          {String(idx + 1).padStart(2, "0")}
+                        <span className="font-mono text-[#656d76] tabular-nums dark:text-[#8b949e]">
+                          {idx + 1}.
                         </span>
-                        <span
-                          className={`inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-[11px] font-medium ${
-                            isInv
-                              ? item.is_weak
-                                ? "border-amber-500/35 bg-amber-500/10 text-amber-800 dark:text-amber-300"
-                                : "border-emerald-600/30 bg-emerald-600/10 text-emerald-800 dark:text-emerald-300"
-                              : isTarget
-                                ? "border-red-600/35 bg-red-600/10 text-red-800 dark:text-red-300"
-                                : "border-amber-500/35 bg-amber-500/10 text-amber-800 dark:text-amber-300"
-                          }`}
-                        >
-                          {isTarget ? (
-                            <Target className="h-3 w-3" strokeWidth={1.75} />
-                          ) : isInv ? (
-                            <CheckCircle2 className="h-3 w-3" strokeWidth={1.75} />
-                          ) : (
-                            <GitBranch className="h-3 w-3" strokeWidth={1.75} />
-                          )}
+                        <span className="font-mono font-semibold text-[#1f2328] dark:text-[#e6edf3]">
                           {item.item_type}
                         </span>
                         {item.action && (
-                          <span className="rounded-md border border-[#E5E7EB] bg-[#F4F4F5] px-1.5 py-0.5 font-mono text-[10px] text-[#4B5563] dark:border-[#262930] dark:bg-[#111318] dark:text-[#9CA3AF]">
-                            {item.action}
+                          <span className="font-mono text-[11px] text-[#656d76] dark:text-[#8b949e]">
+                            [{item.action}]
+                          </span>
+                        )}
+                        {item.is_weak && (
+                          <span className="rounded border border-[#9a6700]/40 bg-[#fff8c5] px-1.5 py-0.5 text-[10px] font-medium text-[#7d4e00] dark:border-[#d29922]/40 dark:bg-[#d29922]/20 dark:text-[#e3b341]">
+                            weak
                           </span>
                         )}
                       </div>
 
-                      <div className="flex items-center gap-2 font-mono text-[11px] tabular-nums text-[#6B7280] dark:text-[#9CA3AF]">
-                        {item.location.function && <span>{item.location.function}()</span>}
-                        {item.location.line != null && (
-                          <span className="rounded-md border border-[#E5E7EB] bg-[#F4F4F5] px-1.5 py-0.5 font-medium text-[#111827] dark:border-[#262930] dark:bg-[#111318] dark:text-[#F3F4F6]">
-                            L{item.location.line}
-                            {item.location.column ? `:${item.location.column}` : ""}
-                          </span>
-                        )}
+                      <div className="font-mono text-[11px] tabular-nums text-[#656d76] dark:text-[#8b949e]">
+                        {item.location.function ? `${item.location.function}() ` : ""}
+                        {item.location.line != null &&
+                          `line ${item.location.line}${item.location.column ? `:${item.location.column}` : ""}`}
+                        {item.yaml_line ? ` · yaml:${item.yaml_line}` : ""}
                       </div>
                     </div>
 
-                    {/* Expression Block */}
                     {item.value && (
-                      <div className="mt-2.5 rounded-md border border-[#E5E7EB] bg-[#FAFAFA] px-3 py-2 font-mono text-xs text-[#111827] dark:border-[#262930] dark:bg-[#0F1115] dark:text-[#E5E7EB]">
-                        <div className="mb-1 flex items-center justify-between text-[10px] uppercase tracking-wider text-[#6B7280] dark:text-[#9CA3AF]">
-                          <span>{item.format || "c_expression"}</span>
-                          {item.yaml_line && (
-                            <span className="tabular-nums">YAML :{item.yaml_line}</span>
-                          )}
-                        </div>
+                      <pre className="mt-2 overflow-x-auto rounded border border-[#d0d7de] bg-[#f6f8fa] px-2.5 py-1.5 font-mono text-xs text-[#1f2328] dark:border-[#30363d] dark:bg-[#161b22] dark:text-[#e6edf3]">
                         <code className="break-words">{item.value}</code>
-                      </div>
+                      </pre>
                     )}
 
-                    {/* Explanation */}
-                    <p className="mt-2 max-w-prose text-xs leading-relaxed text-[#4B5563] dark:text-[#9CA3AF]">
+                    <p className="mt-1.5 max-w-prose text-xs text-[#656d76] dark:text-[#8b949e]">
                       {item.explanation}
                     </p>
 
-                    {/* Weak Invariant Alert + Repair Action */}
-                    {item.is_weak && (
-                      <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 rounded-md border border-amber-500/30 bg-amber-500/10 px-3 py-2">
-                        <div className="flex items-center gap-2 text-[11px] text-amber-900 dark:text-amber-200">
-                          <AlertTriangle
-                            className="h-3.5 w-3.5 shrink-0 text-amber-600 dark:text-amber-400"
-                            strokeWidth={1.75}
-                          />
-                          <span className="max-w-prose">{item.weakness_reason}</span>
-                        </div>
-                        {item.location.line != null && (
-                          <button
-                            type="button"
-                            disabled={isRepairingLine === item.location.line}
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              onRequestRepair(
-                                item.location.line!,
-                                item.value,
-                                item.location.function
-                              );
-                            }}
-                            className={`inline-flex items-center gap-1.5 rounded-md bg-blue-600 px-2.5 py-1 text-[11px] font-medium text-white transition-colors hover:bg-blue-700 disabled:opacity-50 dark:hover:bg-blue-500 ${focusRing}`}
-                          >
-                            <Wrench className="h-3 w-3" strokeWidth={1.75} />
-                            {isRepairingLine === item.location.line
-                              ? "Synthesizing"
-                              : "Suggest / Repair Invariant with LLM"}
-                          </button>
-                        )}
+                    {item.is_weak && item.location.line != null && (
+                      <div className="mt-2 flex flex-wrap items-center justify-between gap-2 rounded border border-[#9a6700]/35 bg-[#fff8c5]/70 px-2.5 py-1.5 text-[11px] text-[#7d4e00] dark:border-[#d29922]/35 dark:bg-[#d29922]/15 dark:text-[#e3b341]">
+                        <span className="max-w-prose">{item.weakness_reason}</span>
+                        <button
+                          type="button"
+                          disabled={isRepairingLine === item.location.line}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            onRequestRepair(item.location.line!, item.value, item.location.function);
+                          }}
+                          className="rounded bg-[#0969da] px-2.5 py-1 font-medium text-white hover:bg-[#0550ae] disabled:opacity-50"
+                        >
+                          {isRepairingLine === item.location.line
+                            ? "Synthesizing..."
+                            : "Suggest / Repair Invariant"}
+                        </button>
                       </div>
                     )}
 
-                    {/* Secondary refine button on regular loop invariants */}
-                    {isInv &&
+                    {item.kind === "invariant" &&
                       !item.is_weak &&
                       item.item_type === "loop_invariant" &&
                       item.location.line != null && (
-                        <div className="mt-2 flex justify-end">
+                        <div className="mt-2">
                           <button
                             type="button"
                             disabled={isRepairingLine === item.location.line}
                             onClick={(e) => {
                               e.stopPropagation();
-                              onRequestRepair(
-                                item.location.line!,
-                                item.value,
-                                item.location.function
-                              );
+                              onRequestRepair(item.location.line!, item.value, item.location.function);
                             }}
-                            className={`inline-flex items-center gap-1.5 rounded-md border border-[#E5E7EB] bg-white px-2.5 py-1 text-[11px] font-medium text-[#374151] transition-colors hover:border-[#D1D5DB] hover:bg-[#F9FAFB] dark:border-[#262930] dark:bg-[#16181D] dark:text-[#D1D5DB] dark:hover:border-[#363B45] dark:hover:bg-[#1E2128] ${focusRing}`}
+                            className="text-[11px] font-medium text-[#0969da] hover:underline dark:text-[#58a6ff]"
                           >
-                            <Wrench className="h-3 w-3" strokeWidth={1.75} />
-                            Refine Invariant
+                            Suggest stronger invariant
                           </button>
                         </div>
                       )}
@@ -450,20 +315,20 @@ export function WitnessInspector({
           )}
         </div>
       ) : (
-        <div className="relative flex flex-1 flex-col overflow-hidden">
-          <div className="flex items-center justify-between border-b border-[#E5E7EB] bg-[#FAFAFA] px-4 py-1.5 text-[11px] text-[#6B7280] dark:border-[#262930] dark:bg-[#111318] dark:text-[#9CA3AF]">
-            <span>Witness 2.0 YAML — live schema validation</span>
+        <div className="flex flex-1 flex-col overflow-hidden">
+          <div className="flex items-center justify-between border-b border-[#d0d7de] bg-[#f6f8fa] px-3 py-1.5 text-[11px] text-[#656d76] dark:border-[#30363d] dark:bg-[#161b22] dark:text-[#8b949e]">
+            <span>Witness 2.0 YAML (validates on edit)</span>
             <button
               type="button"
               onClick={handleCopyYaml}
-              className={`inline-flex items-center gap-1 rounded-md px-2 py-0.5 font-medium transition-colors hover:bg-black/5 dark:hover:bg-white/10 ${focusRing}`}
+              className="inline-flex items-center gap-1 rounded px-2 py-0.5 font-medium hover:bg-black/5 dark:hover:bg-white/10"
             >
               {copiedYaml ? (
-                <Check className="h-3 w-3 text-emerald-600 dark:text-emerald-400" strokeWidth={1.75} />
+                <Check className="h-3 w-3 text-[#1a7f37] dark:text-[#3fb950]" strokeWidth={1.75} />
               ) : (
                 <Copy className="h-3 w-3" strokeWidth={1.75} />
               )}
-              {copiedYaml ? "Copied" : "Copy YAML"}
+              {copiedYaml ? "Copied" : "Copy"}
             </button>
           </div>
           <div className="flex-1 overflow-auto">
